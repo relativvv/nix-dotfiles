@@ -2,7 +2,7 @@
 , ...
 }: {
   # Python Configuration
-  # Currently using Python 3.14
+  # Currently using Python 3.15
   # Available Python versions in nixpkgs follow the python3XX naming pattern.
   #
   # To upgrade to a newer Python version:
@@ -11,7 +11,7 @@
   # 3. Test your applications for compatibility
   # 4. Update any hardcoded version references in scripts/shell configs
   home.packages = [
-    (pkgs.python314.withPackages (ppkgs: []))
+    (pkgs.python315.withPackages (ppkgs: []))
     pkgs.pipenv
     pkgs.virtualenv
     pkgs.uv

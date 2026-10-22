@@ -54,7 +54,10 @@
       "figma"
       "chatgpt"
       "miro"
-      "proton-mail"
+      {
+        name = "proton-mail";
+        greedy = true;
+      }
       "whatsapp"
       "slack"
       "discord"

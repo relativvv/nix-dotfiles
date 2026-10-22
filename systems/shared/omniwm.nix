@@ -4,9 +4,8 @@
 }:
 
 # OmniWM keeps its own settings at ~/.config/omniwm/settings.toml. The file is
-# deliberately NOT managed by Nix: the schema is strict (every hotkey action has
-# to appear exactly once) and a settings file living in the read-only Nix store
-# makes the built-in Settings window unable to save. Configure via the GUI for
+# deliberately NOT managed by Nix: a settings file living in the read-only Nix
+# store makes the built-in Settings window unable to save. Configure via the GUI for
 # now; once the setup has settled the file can be moved into this repo.
 #
 # Manual steps that cannot be declared:

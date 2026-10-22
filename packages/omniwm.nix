@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "omniwm";
-  version = "0.7.3";
+  version = "0.7.6";
 
   src = fetchurl {
-    url = "https://github.com/BarutSRB/OmniWM/releases/download/v${finalAttrs.version}/OmniWM-v${finalAttrs.version}.zip";
-    hash = "sha256-u5nDoWynF45a6A+EN3x5I8tP+jZC2A1GFXGxlT1Q9d8=";
+    url = "https://github.com/OmniNull/OmniWM/releases/download/v${finalAttrs.version}/OmniWM-v${finalAttrs.version}.zip";
+    hash = "sha256-7IxhRqbyGnnhxArHDWESF2K5PPU80wjmPrROis4g/Nw=";
   };
 
   sourceRoot = "OmniWM.app";
@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontFixup = true;
 
   meta = {
-    homepage = "https://github.com/BarutSRB/OmniWM";
+    homepage = "https://github.com/OmniNull/OmniWM";
     description = "Tiling window manager for Apple Silicon Macs with Niri-style scrolling containers and Hyprland-style Dwindle BSP";
     license = lib.licenses.gpl2Only;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];

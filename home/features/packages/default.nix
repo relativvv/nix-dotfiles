@@ -1,16 +1,15 @@
 { pkgs, flake, ... }:
 let
-  # Temporary pin: nixpkgs still ships bun 1.3.13, the 1.4.0 bump is stuck upstream
-  # (NixOS/nixpkgs#556047). Remove this override once nixpkgs carries 1.4.0.
+  # Temporary pin: remove this override once nixpkgs carries Bun 1.4.3 or newer.
   bun_1_4 = pkgs.bun.overrideAttrs (finalAttrs: prevAttrs: {
-    version = "1.4.0";
+    version = "1.4.3";
     # src comes from passthru.sources, which we override below.
     __intentionallyOverridingVersion = true;
     passthru = prevAttrs.passthru // {
       sources = prevAttrs.passthru.sources // {
         "aarch64-darwin" = pkgs.fetchurl {
           url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-aarch64.zip";
-          hash = "sha256-xmnpf2Fk4cluBwF0jbmN+ndJKQjL2DlMdVcTSnNd44E=";
+          hash = "sha256-gK/UwGm0am+o8+xSC+vHUKeEPkqNW5WD0prUNsAKNAM=";
         };
       };
     };

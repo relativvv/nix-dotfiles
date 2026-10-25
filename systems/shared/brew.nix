@@ -18,6 +18,10 @@
         name = "shopware/tap";
         trusted = true;
       }
+      {
+        name = "stablyai/orca";
+        trusted = true;
+      }
     ];
 
     brews = [
@@ -45,6 +49,7 @@
       "orbstack"
       "insomnia"
       "minecraft"
+      "steam"
       "lm-studio"
       "ghostty"
       "yaak"
@@ -72,6 +77,7 @@
       "openusage"
       "blender"
       "poke-token-bar"
+      "stablyai/orca/orca"
     ];
   };
 }

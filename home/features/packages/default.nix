@@ -1,4 +1,4 @@
-{ pkgs, flake, ... }:
+{ pkgs, ... }:
 let
   # Temporary pin: remove this override once nixpkgs carries Bun 1.4.3 or newer.
   bun_1_4 = pkgs.bun.overrideAttrs (finalAttrs: prevAttrs: {
@@ -18,7 +18,7 @@ in
 {
 
   home.packages = with pkgs; [
-    flake.inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.devenv
+    devenv
     cachix
 
     nixfmt

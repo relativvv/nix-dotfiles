@@ -44,7 +44,9 @@
             determinate.darwinModules.default
             {
               determinateNix.customSettings = {
-                auto-optimise-store = true;
+                # auto-optimise-store races on macOS ("create_hard_link: File exists")
+                # and nix-darwin flags it as store-corrupting on darwin. A weekly
+                # launchd job (launchd.daemons.nix-optimise) handles it instead.
                 lazy-trees = true;
                 trusted-users = [ "root" "R.Schulte" ];
                 trusted-substituters = [

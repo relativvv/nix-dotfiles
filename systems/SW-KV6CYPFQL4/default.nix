@@ -41,4 +41,24 @@
   time.timeZone = "Europe/Berlin";
 
   nix.enable = false;
+
+  # Replaces auto-optimise-store, which races on macOS during substitution.
+  # nix.optimise.automatic needs nix.enable, so this mirrors it for Determinate.
+  launchd.daemons.nix-optimise = {
+    command = "/nix/var/nix/profiles/default/bin/nix store optimise";
+    serviceConfig = {
+      RunAtLoad = false;
+      StartCalendarInterval = [
+        {
+          Weekday = 7;
+          Hour = 4;
+          Minute = 15;
+        }
+      ];
+      LowPriorityIO = true;
+      ProcessType = "Background";
+      StandardErrorPath = "/var/log/nix-optimise.log";
+      StandardOutPath = "/var/log/nix-optimise.log";
+    };
+  };
 }

@@ -58,6 +58,9 @@
       set -gx SW_PAAS_INSTALL $HOME/.sw-paas
       fish_add_path $SW_PAAS_INSTALL/bin
 
+      # Bun global binaries (bun add -g)
+      fish_add_path $HOME/.bun/bin
+
       # XDG Config Home
       set -gx XDG_CONFIG_HOME $HOME/.config
 

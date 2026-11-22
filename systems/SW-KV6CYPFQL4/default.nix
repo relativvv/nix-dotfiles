@@ -30,10 +30,6 @@
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    raycast
-  ];
-
   nixpkgs.config.allowUnfree = true;
 
   programs.fish.enable = true;

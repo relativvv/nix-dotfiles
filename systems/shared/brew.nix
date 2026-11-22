@@ -5,6 +5,9 @@
 
   homebrew = {
     enable = true;
+    # Keep app updates writable without relying on sudo environment preservation.
+    caskArgs.appdir = "~/Applications";
+
     onActivation = {
       autoUpdate = true;
       cleanup = "zap";
@@ -13,7 +16,10 @@
 
     taps = [
       "aws/tap"
-      "chattymin/tap"
+      {
+        name = "chattymin/tap";
+        trusted = true;
+      }
       {
         name = "shopware/tap";
         trusted = true;
@@ -57,7 +63,11 @@
       "spotify"
       "cursor"
       "figma"
-      "chatgpt"
+      {
+        # ~/Applications/ChatGPT.app is currently the Codex app.
+        name = "chatgpt";
+        args.appdir = "/Applications";
+      }
       "miro"
       {
         name = "proton-mail";
@@ -78,6 +88,9 @@
       "blender"
       "poke-token-bar"
       "stablyai/orca/orca"
+      "jetbrains-toolbox"
+      # Via cask instead of nixpkgs: the Nix store copy is read-only, so Raycast's self-updater fails.
+      "raycast"
     ];
   };
 }

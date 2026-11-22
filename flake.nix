@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3.23.3";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3.24.3";
 
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";

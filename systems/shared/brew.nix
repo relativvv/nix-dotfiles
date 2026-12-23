@@ -10,11 +10,16 @@
 
     onActivation = {
       autoUpdate = true;
-      cleanup = "zap";
+      # "uninstall" removes undeclared packages but keeps their app data; "zap" deletes it too.
+      cleanup = "uninstall";
       upgrade = true;
     };
 
     taps = [
+      {
+        name = "cameroncooke/axe";
+        trusted = true;
+      }
       {
         name = "chattymin/tap";
         trusted = true;
@@ -32,14 +37,11 @@
     brews = [
       "docker-credential-helper"
       "yt-dlp"
-      "lazygit"
       "lazydocker"
       "mise"
       "rust"
       "ollama"
       "yq"
-      "jq"
-      "fd"
       "trufflehog"
       "gitleaks"
       "git-filter-repo"
@@ -47,6 +49,9 @@
       "mole"
       "ffmpeg"
       "rtk"
+      # iOS / Expo development: CocoaPods for native builds, axe to control simulators
+      "cocoapods"
+      "cameroncooke/axe/axe"
     ];
 
     casks = [

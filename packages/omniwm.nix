@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "omniwm";
-  version = "0.8.0";
+  version = "0.9.6";
 
   src = fetchurl {
     url = "https://github.com/OmniNull/OmniWM/releases/download/v${finalAttrs.version}/OmniWM-v${finalAttrs.version}.zip";
-    hash = "sha256-b3+z4hHeOoPncrExgAaAyz0g1MY4gRofAhIP0iXwPMc=";
+    hash = "sha256-MW984DNMTd8l9HUG8Xpg4y9SQWYh6cvoYJOHU1LiuyU=";
   };
 
   sourceRoot = "OmniWM.app";

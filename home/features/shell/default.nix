@@ -19,13 +19,17 @@
 
       # Overwrite default ctrl+r history-pager
       fzf_configure_bindings
+
+      # Use the agent macOS already provides; load the default keys only while it is empty.
+      # Starting an own agent here leaves one orphaned process behind per shell.
+      ssh-add -l > /dev/null 2>&1
+      if test $status -eq 1
+        ssh-add -q 2> /dev/null
+      end
     '';
 
     # workaround for fixing the path order: https://github.com/LnL7/nix-darwin/issues/122
     shellInit = ''
-      eval $(ssh-agent -c)
-      ssh-add > /dev/null
-
       for elt in $PATH
         if not contains -- $elt $oldPath /usr/local/bin /usr/bin /bin /usr/sbin /sbin
           set -ag fish_user_paths $elt

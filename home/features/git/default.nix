@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
 
   home.packages = with pkgs; [
     delta
@@ -11,7 +11,8 @@
       enable = true;
     };
 
-    signing.key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCmGYS24V9S1EASwGrM1+00ojVNPSKrZwwpalRmdwWGh7Zj8yLsHHavrMCILMKPH8ee0k06IK5aJRUanBKgpxFXwLCWMoWLOSMMsyVb6Zu8+awP+2xwuTbtXe1YP3TnYFjlMbFglJrUeKETZKuWAINGXZu8RoRcCyBky4MmZy0PVl435OGLMi9dWD3Eu7leZw3Q3p5+nRXlvWAdkER6/aOM+9SR2u9Mqumy+8gdLcxM1+BiBdcd5+1fwj9XdoNsCnMESB6i/Wqf66RISk6MsyEI4pVLonEK5rvUH+mP+DEixWLcMHr5PTSJ1Nf8V1AqCq24szZU1cSDE6LEyKhVgNqQUmQTuyfmUiHfKnqFsQOCy8e/+QfbalQZ8Wd5+O7kX2sMw+SmTpyh7jhOCvYatS3tFmFlDORQ8AuN8pBXcpWi6US+TMQfy2aq9ktSv5OzqR0K92bgSvEcRXdSFM+1AfZGlq0+NJ9c46xiUnBLVTg/YJ04wLu+ZDyXZKVUrXzRu68=";
+    # A path, not the literal key: signing then works without a loaded ssh-agent.
+    signing.key = "~/.ssh/id_rsa.pub";
     signing.signByDefault = true;
 
     settings = {
@@ -34,12 +35,21 @@
       promptToReturnFromSubprocess = false;
       git = {
         overrideGpg = true;
-        paging = {
-          colorArg = "always";
-          pager = "delta --dark --paging=never";
-        };
+        diffRenderers = [
+          {
+            colorArg = "always";
+            command = "delta --dark --paging=never";
+          }
+        ];
       };
     };
+  };
+
+  # Home Manager writes to ~/Library/Application Support, but fish sets
+  # XDG_CONFIG_HOME, so lazygit looks in ~/.config instead.
+  xdg.configFile."lazygit/config.yml" = {
+    source = config.home.file."Library/Application Support/lazygit/config.yml".source;
+    force = true; # lazygit creates an empty file here when none exists
   };
 
   home.file = {

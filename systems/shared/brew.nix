@@ -15,7 +15,6 @@
     };
 
     taps = [
-      "aws/tap"
       {
         name = "chattymin/tap";
         trusted = true;

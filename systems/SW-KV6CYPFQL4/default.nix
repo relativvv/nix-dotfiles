@@ -19,9 +19,14 @@
 
   ids.gids.nixbuild = 30000;
 
+  # Login shell must be a stable path, not a /nix/store path: Determinate's
+  # automatic GC deletes the old fish after an update and the login breaks.
+  # nix-darwin ignores `shell` unless the user is in users.knownUsers, so the
+  # actual login shell is set once by hand:
+  #   sudo dscl . -create /Users/R.Schulte UserShell /run/current-system/sw/bin/fish
   users.users."R.Schulte" = {
     home = "/Users/R.Schulte";
-    shell = "${pkgs.fish}/bin/fish";
+    shell = "/run/current-system/sw/bin/fish";
   };
 
   home-manager.users."R.Schulte" = {
@@ -33,7 +38,10 @@
   nixpkgs.config.allowUnfree = true;
 
   programs.fish.enable = true;
-  environment.shells = [ "${pkgs.fish}/bin/fish" ];
+  environment.shells = [
+    "/run/current-system/sw/bin/fish"
+    "${pkgs.fish}/bin/fish"
+  ];
 
   documentation.enable = false;
   documentation.man.enable = true;

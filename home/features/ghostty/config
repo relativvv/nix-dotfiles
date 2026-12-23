@@ -1,6 +1,9 @@
 theme = catppuccin-mocha
 
 font-size = 14
+# Pin a stable path: Ghostty otherwise uses $SHELL from the GUI login session,
+# which can point to a garbage-collected /nix/store fish until the next re-login.
+command = /run/current-system/sw/bin/fish --login
 shell-integration = "fish"
 background-blur-radius = 20
 mouse-hide-while-typing = false

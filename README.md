@@ -35,7 +35,7 @@ darwin-rebuild switch --flake ~/.config/nix-dotfiles/ --show-trace
 
 ### Change default shell
 
-You can change your default shell with
+Use the stable path, not a `/nix/store` path, which garbage collection can delete:
 ```bash
-chsh -s <Change this to your shell path which you can find in /etc/shells there is a comment with shells managed by nix> 
+sudo dscl . -create /Users/R.Schulte UserShell /run/current-system/sw/bin/fish
 ```
